@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Imaging-gear guide log: a switch to another filter wheel, rotator or focuser is no longer logged as a filter/position change, and switching imaging cameras no longer ends an exposure in the log. The shared imaging-gear code also gains per-device overrides and a JSON form of the snapshot, used by openastro-guider's `set_imaging_gear_devices` / `get_imaging_gear` (open-astro/openastro-guider#89); openastro-phd2 has no RPC for them.
 
+### Fixed
+- Linux packages now find their bundled resources: the embedded web portal at `http://<host>:8080/` returned 404, and translations and the help file were not found. The `.deb` installs them to `/usr/share/phd2`, but since AppName became `openastro-phd2` in 2.0.0, the wx default resources directory is `/usr/share/openastro-phd2`. On Linux, `<prefix>/share/phd2` (derived from the executable's location) is now checked after the build tree and before the wx default.
+
 ## [2.2.1] - 2026-10-16
 
 ### Added

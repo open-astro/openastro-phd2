@@ -598,8 +598,18 @@ bool PhdApp::OnInit()
     }
 
 #ifdef __linux__
-    // on Linux look in the build tree first, otherwise use the system location
-    m_resourcesDir = wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath() + "/share/phd2";
+    // on Linux look in the build tree first, then <prefix>/share/phd2 where
+    // CMake installs the help file, locales and web portal. The wx default
+    // (<prefix>/share/<AppName>) is only a last resort: AppName became
+    // "openastro-phd2" in 2.0.0, so it no longer matches the install layout.
+    wxFileName exeDir = wxFileName::DirName(wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath());
+    m_resourcesDir = exeDir.GetPath() + "/share/phd2";
+    if (!wxDirExists(m_resourcesDir))
+    {
+        wxFileName prefixDir(exeDir);
+        prefixDir.RemoveLastDir();
+        m_resourcesDir = prefixDir.GetPath() + "/share/phd2";
+    }
     if (!wxDirExists(m_resourcesDir))
         m_resourcesDir = wxStandardPaths::Get().GetResourcesDir();
 #else
